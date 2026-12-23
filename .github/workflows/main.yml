@@ -10,6 +10,9 @@ on:
     branches:
       - main
 
+env:
+  PYTHON_VERSION: '3.14'
+
 jobs:
   linting:
     runs-on: ubuntu-latest
@@ -17,10 +20,10 @@ jobs:
     - uses: actions/checkout@v7
       with:
         fetch-depth: 0
-    - name: Set up Python 3.11
+    - name: Set up Python ${{ env.PYTHON_VERSION }}
       uses: actions/setup-python@v7
       with:
-        python-version: 3.11
+        python-version: ${{ env.PYTHON_VERSION }}
     - name: set PY
       run: echo "PY=$(python -VV | sha256sum | cut -d' ' -f1)" >> $GITHUB_ENV
     - uses: actions/cache@v6
@@ -37,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.9', '3.10', '3.11', '3.12']
+        python-version: ['3.11', '3.12', '3.13', '3.14']
 
     steps:
     - uses: actions/checkout@v7
@@ -91,10 +94,10 @@ jobs:
     - name: Git LFS Pull
       run: |
         git lfs pull
-    - name: Set up Python 3.11
+    - name: Set up Python ${{ env.PYTHON_VERSION }}
       uses: actions/setup-python@v7
       with:
-        python-version: 3.11
+        python-version: ${{ env.PYTHON_VERSION }}
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
@@ -116,10 +119,10 @@ jobs:
     needs: package
     runs-on: ubuntu-latest
     steps:
-      - name: Set up Python 3.11
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
         uses: actions/setup-python@v7
         with:
-          python-version: 3.11
+          python-version: ${{ env.PYTHON_VERSION }}
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
